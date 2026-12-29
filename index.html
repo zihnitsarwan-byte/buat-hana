@@ -1133,8 +1133,19 @@ function loop(now){
   }else return;
   raf=requestAnimationFrame(loop)
 }
+function countLetterOpen(){
+  if(location.origin!=="https://zihnitsarwan-byte.github.io")return;
+  fetch("https://buat-hana-clicks.trizia-dev.workers.dev/open",{
+    method:"POST",
+    body:crypto.randomUUID(),
+    keepalive:true,
+    credentials:"omit",
+    referrerPolicy:"no-referrer"
+  }).catch(()=>{});
+}
 function play(){
   if(mode==="playing")return;
+  const firstOpen=mode==="cover";
   cancelAnimationFrame(raf);
   if(mode!=="paused"){
     second=0;
@@ -1153,7 +1164,8 @@ function play(){
   openButton.hidden=again.hidden=true;
   toolbar.hidden=seek.hidden=false;
   updateControl();render();
-  raf=requestAnimationFrame(loop)
+  raf=requestAnimationFrame(loop);
+  if(firstOpen)countLetterOpen();
 }
 function pause(){
   if(mode!=="playing")return;
